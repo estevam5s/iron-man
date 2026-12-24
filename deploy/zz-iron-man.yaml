@@ -1,0 +1,15 @@
+# Site iron-man (contêiner iron-man, arquivos em /opt/iron-man/site)
+http:
+  routers:
+    https-iron-man-sslip:
+      rule: "Host(`iron-man.77-216-203-35.sslip.io`)"
+      service: iron-man
+      entryPoints: [https]
+      priority: 100
+      tls:
+        certResolver: letsencrypt
+  services:
+    iron-man:
+      loadBalancer:
+        servers:
+          - url: "http://iron-man:8080/"
